@@ -1,0 +1,67 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Docker overrides
+docker-compose.override.yml
+
+# Laravel
+/laravel/vendor/
+/laravel/node_modules/
+/laravel/public/build/
+/laravel/storage/app/public/
+/laravel/storage/framework/cache/*
+/laravel/storage/framework/sessions/*
+/laravel/storage/framework/testing/*
+/laravel/storage/framework/views/*
+/laravel/storage/logs/*
+/laravel/bootstrap/cache/*
+/laravel/.phpunit.result.cache
+/laravel/.phpunit.cache/
+/laravel/coverage/
+/laravel/.env
+/laravel/.env.*
+!/laravel/.env.example
+
+# FastAPI / Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ML / model artifacts
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.pt
+*.bin
+
+# Databases
+*.sqlite
+*.sqlite3
+*.db
