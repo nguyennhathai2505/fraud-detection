@@ -19,6 +19,7 @@ class Transaction extends Model
         'status',
         'queue_status',
         'job_id',
-        'processed_at'
+        'processed_at',
+        'explanation'
     ];
 }
