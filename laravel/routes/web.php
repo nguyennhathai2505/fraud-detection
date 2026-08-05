@@ -12,4 +12,3 @@ Route::get('/', function () {
 Route::get('/upload', [UploadController::class, 'showForm'])->name('upload.form');
 Route::post('/upload', [UploadController::class, 'upload'])->name('upload.submit');
 
-Route::post('/transaction', [TransactionController::class, 'store']);
