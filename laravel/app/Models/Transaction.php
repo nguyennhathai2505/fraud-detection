@@ -22,4 +22,9 @@ class Transaction extends Model
         'processed_at',
         'explanation'
     ];
+
+
+    public function feedback(){
+        return $this->hasone(Feedback::class);
+    }
 }
