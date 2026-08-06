@@ -12,9 +12,6 @@ import pymysql
 import json
 from datetime import datetime
 
-# ==========================
-# 1. Load và chuẩn bị dữ liệu
-# ==========================
 print("Loading data...")
 df = pd.read_csv('../data/creditcard.csv')
 X = df.drop(['Time', 'Class'], axis=1)
@@ -31,7 +28,7 @@ X_test_scaled = scaler.transform(X_test)
 print(f"Train: {X_train.shape}, Test: {X_test.shape}")
 
 # ==========================
-# 2. Huấn luyện XGBoost
+# 1. XGBoost (giữ nguyên)
 # ==========================
 print("Training XGBoost...")
 model_xgb = xgb.XGBClassifier(
@@ -46,55 +43,55 @@ xgb_score = model_xgb.score(X_test_scaled, y_test)
 print(f"XGBoost accuracy: {xgb_score:.4f}")
 
 # ==========================
-# 3. Huấn luyện Autoencoder (PyTorch)
+# 2. Autoencoder (tối ưu)
 # ==========================
 class Autoencoder(nn.Module):
-    def __init__(self, input_dim, encoding_dim=10):
+    def __init__(self, input_dim, encoding_dim=8):  # giảm encoding_dim để nhanh hơn
         super().__init__()
         self.encoder = nn.Sequential(
-            nn.Linear(input_dim, 64),
-            nn.ReLU(),
-            nn.Linear(64, 32),
+            nn.Linear(input_dim, 32),
             nn.ReLU(),
             nn.Linear(32, encoding_dim)
         )
         self.decoder = nn.Sequential(
             nn.Linear(encoding_dim, 32),
             nn.ReLU(),
-            nn.Linear(32, 64),
-            nn.ReLU(),
-            nn.Linear(64, input_dim)
+            nn.Linear(32, input_dim)
         )
 
     def forward(self, x):
-        encoded = self.encoder(x)
-        decoded = self.decoder(encoded)
-        return decoded
+        return self.decoder(self.encoder(x))
 
-# Chỉ train trên dữ liệu normal (class 0)
+# Chỉ lấy mẫu normal và giảm số lượng
 X_train_normal = X_train_scaled[y_train == 0]
-X_train_tensor = torch.tensor(X_train_normal, dtype=torch.float32)
+if len(X_train_normal) > 30000:
+    indices = np.random.choice(len(X_train_normal), 30000, replace=False)
+    X_train_normal = X_train_normal[indices]
 
+X_train_tensor = torch.tensor(X_train_normal, dtype=torch.float32)
 input_dim = X_train_scaled.shape[1]
-autoencoder = Autoencoder(input_dim, encoding_dim=10)
+autoencoder = Autoencoder(input_dim, encoding_dim=8)
 criterion = nn.MSELoss()
 optimizer = optim.Adam(autoencoder.parameters(), lr=0.001)
 
-epochs = 50
-batch_size = 256
-print("Training Autoencoder...")
+epochs = 20
+batch_size = 512
+print(f"Training Autoencoder with {len(X_train_tensor)} samples, {epochs} epochs...")
 for epoch in range(epochs):
+    # Shuffle data
+    perm = torch.randperm(len(X_train_tensor))
     for i in range(0, len(X_train_tensor), batch_size):
-        batch = X_train_tensor[i:i+batch_size]
+        idx = perm[i:i+batch_size]
+        batch = X_train_tensor[idx]
         optimizer.zero_grad()
         outputs = autoencoder(batch)
         loss = criterion(outputs, batch)
         loss.backward()
         optimizer.step()
-    if (epoch+1) % 10 == 0:
+    if (epoch+1) % 5 == 0:
         print(f'Epoch {epoch+1}, Loss: {loss.item():.6f}')
 
-# Tính reconstruction error trên tập test
+# Tính MSE trên test
 X_test_tensor = torch.tensor(X_test_scaled, dtype=torch.float32)
 with torch.no_grad():
     reconstructions = autoencoder(X_test_tensor)
@@ -103,7 +100,7 @@ mse_min, mse_max = mse.min(), mse.max()
 print(f"MSE range: [{mse_min:.4f}, {mse_max:.4f}]")
 
 # ==========================
-# 4. Lưu models
+# 3. Lưu models
 # ==========================
 os.makedirs('models', exist_ok=True)
 joblib.dump(model_xgb, 'models/xgboost_model.pkl')
@@ -113,13 +110,13 @@ np.save('models/mse_normalization.npy', {'min': mse_min, 'max': mse_max})
 print("Models saved successfully.")
 
 # ==========================
-# 5. Lưu metadata vào database (model versioning)
+# 4. Lưu metadata vào DB
 # ==========================
 try:
     conn = pymysql.connect(
         host='127.0.0.1',
         user='root',
-        password='root',      # thay bằng pass thật
+        password='root',
         database='fraud_detection'
     )
     cursor = conn.cursor()
@@ -129,11 +126,11 @@ try:
         VALUES (%s, %s, %s, %s, %s, %s, %s)
     """, (
         'XGBoost_Autoencoder_Hybrid',
-        '1.0',
+        '1.1',
         'models/xgboost_model.pkl',
         'hybrid',
         xgb_score,
-        json.dumps({'alpha': 0.7, 'encoding_dim': 10, 'epochs': epochs}),
+        json.dumps({'alpha': 0.7, 'encoding_dim': 8, 'epochs': epochs}),
         datetime.now()
     ))
     conn.commit()
