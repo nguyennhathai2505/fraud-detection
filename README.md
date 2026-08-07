@@ -124,10 +124,12 @@ git clone https://github.com/yourusername/fraud-detection-system.git
 cd fraud-detection-system
 ``` 
 ### Bước 2: Cài đặt laravel Backend
+```bash
 cd laravel
+composer instal
+```
 
 #### cài đặt packages và tạo database
-composer instal
 ```bash
 cp .env.example .env
 php artisan key:generate
