@@ -9,7 +9,7 @@ class Feedback extends Model
 {
     //
     use HasFactory;
-
+    protected $table = 'feedbacks';
     protected $fillable = [
         'transaction_id', 'analyst_id', 'is_fraud','note'
     ];

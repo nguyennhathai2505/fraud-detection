@@ -98,7 +98,7 @@
                 </tbody>
             </table>
             <div class="px-6 py-4">
-                {{ $transactions->links() }}
+                {{-- {{ $transactions->links() }} --}}
             </div>
         </div>
     </div>

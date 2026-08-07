@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Feedback;
 
 class Transaction extends Model
 {
@@ -24,7 +25,7 @@ class Transaction extends Model
     ];
 
 
-    public function feedback(){
-        return $this->hasone(Feedback::class);
+    public function feedbacks(){
+        return $this->hasOne(Feedback::class);
     }
 }
