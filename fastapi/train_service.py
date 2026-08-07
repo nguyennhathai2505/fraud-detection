@@ -4,6 +4,7 @@ import os
 import threading
 import json
 from datetime import datetime
+import redis
 
 
 
@@ -16,6 +17,12 @@ TRAINING_STATUS = {
     'accuracy': None,
     'timestamp': None
 }
+
+
+def send_reload_signal():
+    r = redis.Redis(host='127.0.0.1', port=6379, db=0)
+    r.publish('model_reload', 'reload')
+    print("Sent reload signal to workers")
 
 
 def run_training():
@@ -36,6 +43,7 @@ def run_training():
             TRAINING_STATUS['status']= 'success'
             TRAINING_STATUS['message'] = 'Training completed successfully!'
             TRAINING_STATUS['accuracy'] = 0.0
+            send_reload_signal()
             
         else:
             TRAINING_STATUS['status'] = 'failed'
