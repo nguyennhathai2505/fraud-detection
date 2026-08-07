@@ -126,60 +126,52 @@ cd fraud-detection-system
 ### Bước 2: Cài đặt laravel Backend
 cd laravel
 
-# Cài đặt các gói PHP
-composer install
+#### cài đặt packages và tạo database
+composer instal
+- cp .env.example .env
+- php artisan key:generate
+- CREATE DATABASE fraud_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+- php artisan migrate
 
-# Tạo file .env từ mẫu
-cp .env.example .env
+#### cấu hình .env
 
-# Tạo application key
-php artisan key:generate
+- APP_NAME=FraudDetection
+- APP_ENV=local
+- APP_DEBUG=true
+- APP_URL=http://127.0.0.1:8000
 
-# Tạo database trong MySQL
-# CREATE DATABASE fraud_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+- DB_CONNECTION=mysql
+- DB_HOST=127.0.0.1
+- DB_PORT=3306
+- DB_DATABASE=fraud_detection
+- DB_USERNAME=root
+- DB_PASSWORD=your_mysql_password
 
-# Chạy migration
-php artisan migrate
+#### RabbitMQ Configuration
+- QUEUE_CONNECTION=rabbitmq
+- RABBITMQ_HOST=127.0.0.1
+- RABBITMQ_PORT=5672
+- RABBITMQ_VHOST=/
+- RABBITMQ_LOGIN=guest
+- RABBITMQ_PASSWORD=guest
+- RABBITMQ_QUEUE=scoring_queue
+- RABBITMQ_HEARTBEAT=60
 
-# cấu hình .env
+#### Redis Configuration (cho caching & queue)
+- REDIS_HOST=127.0.0.1
+- REDIS_PASSWORD=null
+- REDIS_PORT=6379
 
-APP_NAME=FraudDetection
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
+#### WebSocket Configuration (Laravel Echo + Pusher)
+- PUSHER_APP_ID=local
+- PUSHER_APP_KEY=local
+- PUSHER_APP_SECRET=local
+- PUSPER_HOST=127.0.0.1
+- PUSHER_PORT=6001
+- PUSHER_SCHEME=http
+- PUSHER_APP_CLUSTER=mt1
 
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=fraud_detection
-DB_USERNAME=root
-DB_PASSWORD=your_mysql_password
-
-# RabbitMQ Configuration
-QUEUE_CONNECTION=rabbitmq
-RABBITMQ_HOST=127.0.0.1
-RABBITMQ_PORT=5672
-RABBITMQ_VHOST=/
-RABBITMQ_LOGIN=guest
-RABBITMQ_PASSWORD=guest
-RABBITMQ_QUEUE=scoring_queue
-RABBITMQ_HEARTBEAT=60
-
-# Redis Configuration (cho caching & queue)
-REDIS_HOST=127.0.0.1
-REDIS_PASSWORD=null
-REDIS_PORT=6379
-
-# WebSocket Configuration (Laravel Echo + Pusher)
-PUSHER_APP_ID=local
-PUSHER_APP_KEY=local
-PUSHER_APP_SECRET=local
-PUSPER_HOST=127.0.0.1
-PUSHER_PORT=6001
-PUSHER_SCHEME=http
-PUSHER_APP_CLUSTER=mt1
-
-BROADCAST_DRIVER=pusher
+- BROADCAST_DRIVER=pusher
 
 ### Bước 3: Cài đặt FastAPI ML Service
 
@@ -187,8 +179,8 @@ BROADCAST_DRIVER=pusher
 cd fastapi
 
 - Tạo môi trường ảo Python
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+- python -m venv venv
+- source venv/bin/activate  # Windows: venv\Scripts\activate
 
 - Cài đặt các gói Python
 pip install -r requirements.txt
@@ -199,13 +191,13 @@ pip install -r requirements.txt
 
 ### Bước 5: Chạy Docker (Redis & RabbitMQ)
 -  Từ thư mục gốc dự án
-docker-compose up -d
-docker ps
+- docker-compose up -d
+- docker ps
 
 ### Bước 6: Huấn luyện mô hình ban đầu
-cd fastapi
-python train_hybrid_model.py
-- Quán trình này sẽ:
+- cd fastapi 
+- python train_hybrid_model.py
+#### Quán trình này sẽ:
 * Huấn luyện XGBoost Classifier
 * Huấn luyện Autoencoder (Pytorch)
 * Lưu các model vào thứ muc `models/`
