@@ -128,62 +128,68 @@ cd laravel
 
 #### cài đặt packages và tạo database
 composer instal
-- cp .env.example .env
-- php artisan key:generate
-- CREATE DATABASE fraud_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-- php artisan migrate
+```bash
+cp .env.example .env
+php artisan key:generate
+CREATE DATABASE fraud_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+php artisan migrate
+```
 
 #### cấu hình .env
+```bash
+APP_NAME=FraudDetection
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
 
-- APP_NAME=FraudDetection
-- APP_ENV=local
-- APP_DEBUG=true
-- APP_URL=http://127.0.0.1:8000
-
-- DB_CONNECTION=mysql
-- DB_HOST=127.0.0.1
-- DB_PORT=3306
-- DB_DATABASE=fraud_detection
-- DB_USERNAME=root
-- DB_PASSWORD=your_mysql_password
-
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=fraud_detection
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+```
 #### RabbitMQ Configuration
-- QUEUE_CONNECTION=rabbitmq
-- RABBITMQ_HOST=127.0.0.1
-- RABBITMQ_PORT=5672
-- RABBITMQ_VHOST=/
-- RABBITMQ_LOGIN=guest
-- RABBITMQ_PASSWORD=guest
-- RABBITMQ_QUEUE=scoring_queue
-- RABBITMQ_HEARTBEAT=60
+```bash
+ QUEUE_CONNECTION=rabbitmq
+ RABBITMQ_HOST=127.0.0.1
+ RABBITMQ_PORT=5672
+ RABBITMQ_VHOST=/
+ RABBITMQ_LOGIN=guest
+ RABBITMQ_PASSWORD=guest
+ RABBITMQ_QUEUE=scoring_queue
+ RABBITMQ_HEARTBEAT=60
+```
 
 #### Redis Configuration (cho caching & queue)
-- REDIS_HOST=127.0.0.1
-- REDIS_PASSWORD=null
-- REDIS_PORT=6379
+```bash
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+```
 
 #### WebSocket Configuration (Laravel Echo + Pusher)
-- PUSHER_APP_ID=local
-- PUSHER_APP_KEY=local
-- PUSHER_APP_SECRET=local
-- PUSPER_HOST=127.0.0.1
-- PUSHER_PORT=6001
-- PUSHER_SCHEME=http
-- PUSHER_APP_CLUSTER=mt1
+```bash
+ PUSHER_APP_ID=local
+ PUSHER_APP_KEY=local
+ PUSHER_APP_SECRET=local
+ PUSPER_HOST=127.0.0.1
+ PUSHER_PORT=6001
+ PUSHER_SCHEME=http
+ PUSHER_APP_CLUSTER=mt1
 
-- BROADCAST_DRIVER=pusher
+ BROADCAST_DRIVER=pusher
+ ```
 
 ### Bước 3: Cài đặt FastAPI ML Service
 
-
+```bash
 cd fastapi
-
-- Tạo môi trường ảo Python
-- python -m venv venv
-- source venv/bin/activate  # Windows: venv\Scripts\activate
-
-- Cài đặt các gói Python
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+
+```
 
 ### Bước 4: Tải dataset
 - Tải bộ dữ liệu `Credit Card Fraud Detection` từ Kaggle và đặt file `creditcard.csv` vào thư mục data/ trong thư mục gốc dự án.
@@ -191,12 +197,16 @@ pip install -r requirements.txt
 
 ### Bước 5: Chạy Docker (Redis & RabbitMQ)
 -  Từ thư mục gốc dự án
-- docker-compose up -d
-- docker ps
+```bash
+docker-compose up -d
+docker ps
+```
 
 ### Bước 6: Huấn luyện mô hình ban đầu
-- cd fastapi 
-- python train_hybrid_model.py
+```bash
+cd fastapi 
+python train_hybrid_model.py
+```
 #### Quán trình này sẽ:
 * Huấn luyện XGBoost Classifier
 * Huấn luyện Autoencoder (Pytorch)
