@@ -1,11 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Transaction #{{ $transaction->id }}</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 p-6">
+@extends('layouts.app')
+
+@section('content')
     <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
         <h1 class="text-2xl font-bold mb-4">Chi tiết giao dịch #{{ $transaction->id }}</h1>
 
@@ -98,5 +93,4 @@
         });
     </script>
     @endif
-</body>
-</html>
+@endsection

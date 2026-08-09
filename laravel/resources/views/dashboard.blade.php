@@ -1,11 +1,6 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Fraud Detection Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 p-6">
+@extends('layouts.app')
+
+@section('content')
     <div class="max-w-7xl mx-auto">
         <h1 class="text-3xl font-bold mb-6">🛡️ Fraud Detection Dashboard</h1>
 
@@ -102,5 +97,4 @@
             </div>
         </div>
     </div>
-</body>
-</html>
+@endsection
