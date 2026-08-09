@@ -11,7 +11,7 @@ class Feedback extends Model
     use HasFactory;
     protected $table = 'feedbacks';
     protected $fillable = [
-        'transaction_id', 'analyst_id', 'is_fraud','note'
+        'transaction_id', 'analyst_id', 'is_fraud','note' // analyst_id ==  user_id
     ];
 
 

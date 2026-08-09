@@ -25,4 +25,8 @@ class Alert extends Model
     public function reviewer(){
         return $this->belongsto(User::class, 'reviewed_by');
     }
+    
+    public function users(){
+        return $this->belongsTo(User::class);
+    }
 }

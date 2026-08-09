@@ -48,4 +48,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function transactions(){
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function feedbacks(){
+        return $this->hasMany(Feedback::class, 'analyst_id');
+    }
+
+    public function alerts(){
+        return $this->hasMany(Alert::class);
+    }
 }

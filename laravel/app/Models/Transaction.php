@@ -28,4 +28,8 @@ class Transaction extends Model
     public function feedbacks(){
         return $this->hasOne(Feedback::class);
     }
+
+    public function users(){
+        return $this->belongsTo(User::class);
+    }
 }
