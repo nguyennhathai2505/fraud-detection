@@ -12,9 +12,9 @@
             </div>
             <div>
                 <p><strong>Feedback:</strong>
-                    @if($transaction->feedback)
-                        {{ $transaction->feedback->is_fraud ? '⚠️ Gian lận' : '✅ Hợp lệ' }}
-                        <br><small class="text-gray-500">{{ $transaction->feedback->note }}</small>
+                    @if($transaction->feedbacks)
+                        {{ $transaction->feedbacks->is_fraud ? '⚠️ Gian lận' : '✅ Hợp lệ' }}
+                        <br><small class="text-gray-500">{{ $transaction->feedbacks->note }}</small>
                     @else
                         <span class="text-gray-400">Chưa có</span>
                     @endif
@@ -56,6 +56,10 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     @if(isset($explanation) && isset($explanation['shap_values']))
     <script>
         const shapValues = @json($explanation['shap_values']);
@@ -93,4 +97,4 @@
         });
     </script>
     @endif
-@endsection
+@endpush
